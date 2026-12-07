@@ -59,7 +59,7 @@ jobs:
           set -euo pipefail
           git fetch --no-tags origin main
           git merge-base --is-ancestor HEAD origin/main
-      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
       - run: pnpm install --frozen-lockfile
       - run: uv sync --all-packages --frozen
       # The packs and remote MCP profiles signed for main by the packs workflow: the release
@@ -90,7 +90,7 @@ jobs:
             echo "::error::RELEASE_ENABLED is true but the release environment lacks RELEASE_PUBLISHER_ROLE_ARN, RELEASE_BUCKET or PROVIDER_ACCOUNT_ID"
             exit 1
           fi
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ secrets.RELEASE_PUBLISHER_ROLE_ARN }}
           aws-region: ${{ vars.RELEASE_REGION || 'us-east-1' }}
